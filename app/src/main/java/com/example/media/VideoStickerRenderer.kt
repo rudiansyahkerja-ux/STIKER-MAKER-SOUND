@@ -63,28 +63,33 @@ class VideoStickerRenderer {
         var audioTrackIdx = -1
         var muxerStarted = false
 
-        // Prepare optional AAC audio extractor if input audio is .m4a / MP4-compatible
-        val audioExtractor: MediaExtractor? = audioFile
-            ?.takeIf { it.exists() && it.extension.lowercase() in setOf("m4a", "aac", "mp4") }
-            ?.let { file ->
-                runCatching {
-                    MediaExtractor().apply { setDataSource(file.absolutePath) }
-                }.getOrNull()
-            }
+        // Sound-sticker export must contain a real audio track; never silently render a silent MP4.
+        val sourceAudio = audioFile
+            ?.takeIf { it.exists() && it.length() > 0L && it.extension.lowercase() in setOf("m4a", "mp4") }
+            ?: throw IllegalStateException("Audio stiker tidak tersedia. Ekspor audio sebagai M4A terlebih dahulu.")
 
-        var audioSourceTrack = -1
-        var audioFormat: MediaFormat? = null
-        if (audioExtractor != null) {
-            for (i in 0 until audioExtractor.trackCount) {
-                val fmt = audioExtractor.getTrackFormat(i)
-                val mime = fmt.getString(MediaFormat.KEY_MIME) ?: ""
-                if (mime.startsWith("audio/")) {
-                    audioSourceTrack = i
-                    audioFormat = fmt
-                    audioExtractor.selectTrack(i)
-                    break
-                }
+        val audioExtractor = MediaExtractor().apply {
+            try {
+                setDataSource(sourceAudio.absolutePath)
+            } catch (error: Exception) {
+                release()
+                throw IllegalStateException("File audio tidak dapat dibaca untuk Sound Sticker.", error)
             }
+        }
+
+        var audioFormat: MediaFormat? = null
+        for (i in 0 until audioExtractor.trackCount) {
+            val fmt = audioExtractor.getTrackFormat(i)
+            val mime = fmt.getString(MediaFormat.KEY_MIME) ?: ""
+            if (mime.startsWith("audio/")) {
+                audioFormat = fmt
+                audioExtractor.selectTrack(i)
+                break
+            }
+        }
+        if (audioFormat == null) {
+            audioExtractor.release()
+            throw IllegalStateException("File M4A tidak memiliki trek audio yang valid.")
         }
 
         val bufferInfo = MediaCodec.BufferInfo()
