@@ -510,17 +510,22 @@ class StickerStudioViewModel(application: Application) : AndroidViewModel(applic
                 repository.renderVideoForSticker(sticker)
             }.onSuccess { mp4File ->
                 _studioState.update { it.copy(isRenderingVideoForId = null) }
-                WhatsAppShareHelper.shareVideoToWhatsApp(getApplication(), mp4File.absolutePath)
-                    .onFailure { err ->
+                WhatsAppShareHelper.saveVideoToGallery(getApplication(), mp4File.absolutePath)
+                    .onSuccess {
                         _events.emit(
                             StudioEvent.ShowMessage(
-                                "Video MP4 disimpan (${mp4File.name}), gagal membuka share: ${err.message}"
+                                "Video stiker HIHUUU tersimpan di Galeri > Movies > HIHUUU. " +
+                                    "Buka WhatsApp > Stiker > Buat stiker, pilih video ini, lalu tambahkan audio jika fitur Sound Sticker tersedia di akun Anda."
                             )
+                        )
+                    }.onFailure { err ->
+                        _events.emit(
+                            StudioEvent.ShowMessage("Video berhasil dirender, tetapi gagal disimpan ke Galeri: ${err.message}")
                         )
                     }
             }.onFailure { err ->
                 _studioState.update { it.copy(isRenderingVideoForId = null) }
-                _events.emit(StudioEvent.ShowMessage("Gagal render video MP4: ${err.message}"))
+                _events.emit(StudioEvent.ShowMessage("Gagal membuat video stiker HIHUUU: ${err.message}"))
             }
         }
     }
