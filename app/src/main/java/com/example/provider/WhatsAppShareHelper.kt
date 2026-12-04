@@ -3,6 +3,9 @@ package com.example.provider
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.content.ContentValues
+import android.net.Uri
+import android.provider.MediaStore
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.content.FileProvider
@@ -103,6 +106,49 @@ object WhatsAppShareHelper {
                 Intent.createChooser(shareIntent, "Kirim Suara Stiker ke WhatsApp")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             )
+        }
+    }
+
+
+    /**
+     * Saves the rendered MP4 to the public Movies/HIHUUU folder.
+     * WhatsApp can then pick it from Gallery when the user chooses Create sticker.
+     */
+    fun saveVideoToGallery(context: Context, videoPath: String): Result<Uri> {
+        val source = File(videoPath)
+        if (!source.exists() || source.length() == 0L) {
+            return Result.failure(IllegalStateException("File video HIHUUU tidak ditemukan atau kosong."))
+        }
+
+        return runCatching {
+            val resolver = context.contentResolver
+            val values = ContentValues().apply {
+                put(MediaStore.Video.Media.DISPLAY_NAME, "HIHUUU_${System.currentTimeMillis()}.mp4")
+                put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    put(MediaStore.Video.Media.RELATIVE_PATH, "Movies/HIHUUU")
+                    put(MediaStore.Video.Media.IS_PENDING, 1)
+                }
+            }
+            val uri = resolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, values)
+                ?: throw IllegalStateException("Tidak dapat membuat file di Galeri.")
+
+            try {
+                resolver.openOutputStream(uri, "w")?.use { output ->
+                    source.inputStream().use { input -> input.copyTo(output) }
+                } ?: throw IllegalStateException("Tidak dapat menulis file video ke Galeri.")
+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    val completed = ContentValues().apply {
+                        put(MediaStore.Video.Media.IS_PENDING, 0)
+                    }
+                    resolver.update(uri, completed, null, null)
+                }
+                uri
+            } catch (error: Exception) {
+                resolver.delete(uri, null, null)
+                throw error
+            }
         }
     }
 
