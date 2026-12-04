@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">SuaraStiker</string>
+    <string name="tab_packs">Paket Saya</string>
+    <string name="tab_studio">Studio Stiker</string>
+    <string name="tab_soundboard">Papan Suara</string>
+    <string name="action_add_to_whatsapp">Tambah ke WhatsApp</string>
+    <string name="action_send_voice">Kirim Voice Note</string>
+    <string name="action_export_video">Render Video MP4</string>
+    <string name="action_create_pack">Buat Paket Baru</string>
+    <string name="action_import_photo">Pilih Foto</string>
+    <string name="action_take_photo">Ambil Kamera</string>
+    <string name="action_remove_bg">Hapus Latar</string>
+    <string name="action_record_audio">Rekam Suara</string>
+    <string name="action_stop_recording">Stop Rekam</string>
+    <string name="action_import_audio">Impor Audio</string>
+    <string name="action_save_sticker">Simpan ke Paket</string>
+    <string name="permission_mic_title">Izin Mikrofon Diperlukan</string>
+    <string name="permission_mic_desc">SuaraStiker membutuhkan akses mikrofon untuk merekam suara meme hingga 15 detik.</string>
+    <string name="permission_grant">Izinkan Mikrofon</string>
+    <string name="whatsapp_min_stickers">Minimal 3 stiker dalam paket untuk diekspor ke WhatsApp.</string>
+</resources>

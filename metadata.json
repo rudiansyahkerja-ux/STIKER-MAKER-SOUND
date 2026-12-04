@@ -1,0 +1,6 @@
+{
+  "name": "SuaraStiker",
+  "description": "Studio pembuat stiker visual WhatsApp dan paket stiker suara dengan efek voice changer dan ekspor video audio-reactive.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
