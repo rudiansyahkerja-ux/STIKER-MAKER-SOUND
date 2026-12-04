@@ -430,20 +430,26 @@ class AudioProcessor(private val context: Context) {
     }
 
     /**
-     * Encodes mono 44.1 kHz PCM shorts into a WhatsApp-friendly .m4a (AAC-LC) file,
-     * falling back to WAV if AAC encoder is unavailable on the host device.
+     * Encodes mono 44.1 kHz PCM into AAC-LC in an M4A container.
+     * Sound-sticker video rendering requires an MP4-compatible audio track;
+     * fail explicitly rather than silently falling back to a WAV the renderer cannot mux.
      */
     suspend fun exportAudioFile(pcm: ShortArray, outputM4a: File): File =
         withContext(Dispatchers.IO) {
+            require(pcm.isNotEmpty()) { "Audio kosong, tidak dapat membuat Sound Sticker." }
             outputM4a.parentFile?.mkdirs()
-            val aacOk = runCatching { encodePcmToM4a(pcm, outputM4a) }.isSuccess
-            if (aacOk && outputM4a.exists() && outputM4a.length() > 0L) {
-                outputM4a
-            } else {
-                val wavFile = File(outputM4a.parentFile, "${outputM4a.nameWithoutExtension}.wav")
-                writeWavFile(pcm, wavFile)
-                wavFile
+            runCatching { encodePcmToM4a(pcm, outputM4a) }
+                .getOrElse { error ->
+                    outputM4a.delete()
+                    throw IllegalStateException(
+                        "Perangkat gagal mengekspor audio AAC untuk Sound Sticker: ${error.message}",
+                        error,
+                    )
+                }
+            if (!outputM4a.exists() || outputM4a.length() == 0L) {
+                throw IllegalStateException("Ekspor audio M4A gagal menghasilkan file.")
             }
+            outputM4a
         }
 
     private fun encodePcmToM4a(pcm: ShortArray, outputFile: File) {
