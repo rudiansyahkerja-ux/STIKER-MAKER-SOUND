@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">SuaraStiker</string>
+    <string name="app_name">HIHUUU</string>
     <string name="tab_packs">Paket Saya</string>
     <string name="tab_studio">Studio Stiker</string>
     <string name="tab_soundboard">Papan Suara</string>
@@ -15,7 +15,8 @@
     <string name="action_import_audio">Impor Audio</string>
     <string name="action_save_sticker">Simpan ke Paket</string>
     <string name="permission_mic_title">Izin Mikrofon Diperlukan</string>
-    <string name="permission_mic_desc">SuaraStiker membutuhkan akses mikrofon untuk merekam suara meme hingga 15 detik.</string>
+    <string name="permission_mic_desc">HIHUUU membutuhkan akses mikrofon untuk merekam suara meme hingga 15 detik.</string>
     <string name="permission_grant">Izinkan Mikrofon</string>
     <string name="whatsapp_min_stickers">Minimal 3 stiker dalam paket untuk diekspor ke WhatsApp.</string>
+    <string name="whatsapp_sound_sticker_help">Buat video stiker, simpan ke Galeri, lalu pilih Buat stiker di WhatsApp dan tambahkan audio jika fitur Sound Sticker tersedia.</string>
 </resources>
