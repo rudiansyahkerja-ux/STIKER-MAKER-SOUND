@@ -127,7 +127,7 @@ fun PackManagerScreen(
         PackMetaDialog(
             title = "Buat Paket Stiker Baru",
             initialName = "",
-            initialPublisher = "Kreator SuaraStiker",
+            initialPublisher = "Kreator HIHUUU",
             confirmLabel = "Buat Paket",
             onDismiss = { showCreateDialog = false },
             onConfirm = { name, pub ->
@@ -185,12 +185,12 @@ private fun HeroBannerHeader(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "SuaraStiker",
+                            text = "HIHUUU",
                             style = MaterialTheme.typography.displaySmall,
                             color = MaterialTheme.colorScheme.primary,
                         )
                         Text(
-                            text = "Stiker WebP 512px + Voice Note & Video MP4",
+                            text = "Sound Sticker Studio • Foto, Audio & Video untuk WhatsApp",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
